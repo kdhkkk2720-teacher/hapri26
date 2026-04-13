@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>경제 문제 해결 활동지 | 합리적 선택 탐구</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root {
+    --navy: #0a1f44;
+    --navy-mid: #12326b;
+    --blue: #1a4fa0;
+    --accent: #c8a94a;
+    --accent-light: #f0d98a;
+    --bg: #f0f2f7;
+    --bg-card: #ffffff;
+    --text: #0d1b2a;
+    --text-mid: #2c3e5c;
+    --text-light: #5a6a85;
+    --border: #c5cfe0;
+    --stripe: rgba(10,31,68,0.03);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    border-bottom: 3px solid var(--accent);
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .header-logo-icon {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .header-logo-text {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+  }
+
+  .header-logo-text span {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--accent-light);
+    letter-spacing: 0.1em;
+  }
+
+  .header-divider {
+    width: 1px; height: 36px;
+    background: rgba(255,255,255,0.2);
+    flex-shrink: 0;
+  }
+
+  .header-fields {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    flex-wrap: wrap;
+  }
+
+  .field-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .field-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-light);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .field-input {
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(200,169,74,0.4);
+    border-radius: 4px;
+    padding: 6px 12px;
+    color: #fff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    min-width: 100px;
+  }
+
+  .field-input::placeholder { color: rgba(255,255,255,0.35); }
+  .field-input:focus {
+    border-color: var(--accent);
+    background: rgba(255,255,255,0.15);
+  }
+
+  .save-btn {
+    margin-left: auto;
+    background: var(--accent);
+    color: var(--navy);
+    border: none;
+    border-radius: 6px;
+    padding: 9px 20px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 7px;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 8px rgba(200,169,74,0.4);
+  }
+
+  .save-btn:hover { background: var(--accent-light); transform: translateY(-1px); }
+  .save-btn:active { transform: translateY(0); }
+
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+  }
+
+  .doc-header {
+    background: var(--navy);
+    border-radius: 10px 10px 0 0;
+    padding: 32px 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .doc-header::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 220px; height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(200,169,74,0.08) 100%);
+  }
+
+  .doc-header::after {
+    content: '₩';
+    position: absolute;
+    right: 36px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 100px;
+    font-weight: 900;
+    color: rgba(200,169,74,0.07);
+    font-family: 'IBM Plex Mono', monospace;
+    line-height: 1;
+  }
+
+  .doc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(200,169,74,0.15);
+    border: 1px solid rgba(200,169,74,0.4);
+    border-radius: 3px;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent-light);
+    letter-spacing: 0.15em;
+    margin-bottom: 14px;
+  }
+
+  .doc-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .doc-subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.03em;
+  }
+
+  .achievement-bar {
+    background: var(--navy-mid);
+    border-left: 4px solid var(--accent);
+    padding: 14px 40px;
+  }
+
+  .achievement-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 4px;
+  }
+
+  .achievement-text {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  .achievement-text strong {
+    color: var(--accent-light);
+    font-weight: 700;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 12px;
+  }
+
+  .section-num {
+    background: var(--navy);
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .card-header {
+    background: var(--navy);
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-header-icon { font-size: 16px; }
+
+  .card-header-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.03em;
+  }
+
+  .card-header-badge {
+    margin-left: auto;
+    background: rgba(200,169,74,0.2);
+    border: 1px solid rgba(200,169,74,0.5);
+    color: var(--accent-light);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+  }
+
+  .card-body { padding: 20px; }
+
+  .problem-box {
+    background: #f8f9fc;
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 6px;
+    padding: 18px 20px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--text-mid);
+    margin-bottom: 16px;
+  }
+
+  .problem-box .highlight {
+    background: rgba(26,79,160,0.08);
+    border-radius: 2px;
+    padding: 1px 4px;
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  .data-table-wrap {
+    overflow-x: auto;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .data-table thead tr { background: var(--navy); }
+
+  .data-table thead th {
+    padding: 11px 16px;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.04em;
+    font-size: 12px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .data-table thead th:first-child { text-align: left; }
+
+  .data-table tbody tr:nth-child(even) { background: var(--stripe); }
+
+  .data-table tbody td {
+    padding: 10px 16px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-mid);
+    font-weight: 500;
+  }
+
+  .data-table tbody td:first-child {
+    text-align: left;
+    font-weight: 700;
+    color: var(--navy);
+    background: rgba(10,31,68,0.03);
+  }
+
+  .random-btn {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: background 0.2s, transform 0.1s;
+    margin-bottom: 18px;
+    letter-spacing: 0.02em;
+  }
+
+  .random-btn:hover { background: var(--blue); transform: translateY(-1px); }
+  .random-btn .btn-icon { transition: transform 0.35s; display: inline-block; }
+  .random-btn:hover .btn-icon { transform: rotate(180deg); }
+
+  #problem-display { transition: opacity 0.25s; }
+
+  .calc-table-wrap {
+    overflow-x: auto;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .calc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .calc-table thead th {
+    background: var(--navy-mid);
+    color: #fff;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    white-space: nowrap;
+  }
+
+  .calc-table thead th.accent-col {
+    background: var(--accent);
+    color: var(--navy);
+  }
+
+  .calc-table tbody td {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+  }
+
+  .calc-table tbody td.row-head {
+    background: rgba(10,31,68,0.04);
+    padding: 10px 14px;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .calc-table input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 10px 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    text-align: center;
+    color: var(--text);
+    background: transparent;
+    transition: background 0.15s;
+    min-width: 70px;
+  }
+
+  .calc-table input:focus { background: rgba(26,79,160,0.06); }
+  .calc-table td.result-col input { color: var(--blue); font-weight: 700; }
+
+  .answer-section { margin-bottom: 14px; }
+
+  .answer-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .answer-label::before {
+    content: '';
+    display: inline-block;
+    width: 3px; height: 14px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .answer-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13.5px;
+    color: var(--text);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fafbff;
+    line-height: 1.7;
+  }
+
+  .answer-input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(26,79,160,0.08);
+    background: #fff;
+  }
+
+  .answer-input.short { height: 44px; resize: none; }
+  .answer-input.medium { min-height: 88px; }
+  .answer-input.tall { min-height: 130px; }
+
+  .tip-box {
+    background: rgba(200,169,74,0.07);
+    border: 1px solid rgba(200,169,74,0.3);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #7a5c00;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+
+  .tip-box .tip-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+
+  .problem-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(26,79,160,0.1);
+    border: 1px solid rgba(26,79,160,0.25);
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  .doc-footer {
+    background: var(--navy-mid);
+    border-radius: 0 0 10px 10px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 2px solid var(--accent);
+    margin-top: 4px;
+  }
+
+  .footer-left {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .footer-right {
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    .sticky-header { padding: 10px 16px; }
+    .content { padding: 20px 12px 50px; }
+    .doc-header { padding: 22px 20px 18px; }
+    .doc-header::after { display: none; }
+    .achievement-bar { padding: 12px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sticky-header">
+  <div class="header-logo">
+    <div class="header-logo-icon">📊</div>
+    <div class="header-logo-text">
+      경제 문제 해결 활동지
+      <span>ECONOMICS WORKSHEET</span>
+    </div>
+  </div>
+  <div class="header-divider"></div>
+  <div class="header-fields">
+    <div class="field-group">
+      <span class="field-label">학번</span>
+      <input class="field-input" id="student-id" type="text" placeholder="예) 30101" style="width:110px">
+    </div>
+    <div class="field-group">
+      <span class="field-label">이름</span>
+      <input class="field-input" id="student-name" type="text" placeholder="홍길동" style="width:100px">
+    </div>
+  </div>
+  <button class="save-btn" onclick="saveImage()">
+    <span>📷</span> 나의 활동지 이미지로 저장하기
+  </button>
+</div>
+
+<div class="content" id="printable">
+
+  <div class="doc-header">
+    <div class="doc-badge">📋 사회(일반사회) · 중학교 3학년</div>
+    <div class="doc-title">경제 문제 해결 탐구 활동지</div>
+    <div class="doc-subtitle">비용과 편익을 분석하여 합리적 선택 방안을 탐색합니다.</div>
+  </div>
+  <div class="achievement-bar">
+    <div class="achievement-label">🎯 성취기준</div>
+    <div class="achievement-text">
+      <strong>[9사(일사)08-01]</strong> 경제생활에서 합리적 선택의 필요성에 대해 검토하고,
+      <strong>비용과 편익을 고려한 합리적 선택 방안</strong>을 탐색한다.
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section-label">
+    <div class="section-num">1</div>
+    <div class="section-title">경제 문제 확인</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-header-icon">🔀</span>
+      <span class="card-header-title">오늘의 경제 문제</span>
+      <span class="card-header-badge">RANDOM</span>
+    </div>
+    <div class="card-body">
+      <button class="random-btn" onclick="loadProblem()">
+        <span class="btn-icon">🔄</span> 문제 새로 뽑기
+      </button>
+      <div id="problem-display"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-label">
+    <div class="section-num">2</div>
+    <div class="section-title">비용 · 편익 분석</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-header-icon">🧮</span>
+      <span class="card-header-title">비용과 편익 계산표 작성</span>
+    </div>
+    <div class="card-body">
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <span>편익 = 판매 수익 − 재료비 &nbsp;|&nbsp; 순이윤 = 편익 − 추가 비용<br>각 선택지별로 계산하여 표를 완성하세요.</span>
+      </div>
+      <div class="calc-table-wrap">
+        <table class="calc-table" id="calc-table"></table>
+      </div>
+      <div class="answer-section">
+        <div class="answer-label">계산 과정 서술</div>
+        <textarea class="answer-input tall" id="calc-process" placeholder="각 선택지별 계산 과정을 단계적으로 서술하세요.&#10;예) 직원 1명 고용 시 편익 = (80개 × 4,000원) − (80개 × 2,000원) = 160,000원, 순이윤 = 160,000 − 25,000 = 135,000원 …"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-label">
+    <div class="section-num">3</div>
+    <div class="section-title">기회비용 구하기</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-header-icon">⚖️</span>
+      <span class="card-header-title">기회비용 파악</span>
+    </div>
+    <div class="card-body">
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <span>기회비용이란 어떤 선택을 할 때 <strong>포기한 대안 중 가장 가치 있는 것</strong>입니다.<br>
+        내가 선택하지 않은 대안들 중 순이윤이 가장 큰 것을 찾아 기회비용을 구해보세요.</span>
+      </div>
+      <div class="answer-section">
+        <div class="answer-label">나의 선택을 했을 때, 기회비용은 무엇인가요?</div>
+        <textarea class="answer-input medium" id="opp-cost" placeholder="예) 직원 1명을 고용한다면, 포기한 대안 중 가장 큰 이윤을 주는 것은 '직원 2명 고용'이며 순이윤은 ○○원이다. 따라서 기회비용은 ○○원이다."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-label">
+    <div class="section-num">4</div>
+    <div class="section-title">합리적 선택 도출하기</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-header-icon">✅</span>
+      <span class="card-header-title">나의 합리적 선택과 근거</span>
+    </div>
+    <div class="card-body">
+      <div class="answer-section">
+        <div class="answer-label">최종 선택</div>
+        <textarea class="answer-input short" id="my-choice" placeholder="예) 직원 1명 고용"></textarea>
+      </div>
+      <div class="answer-section">
+        <div class="answer-label">선택의 근거 (비용·편익 분석 결과를 활용하여 구체적으로 서술)</div>
+        <textarea class="answer-input tall" id="my-reason" placeholder="비용과 편익의 관점에서 이 선택이 가장 합리적인 이유를 구체적인 수치를 들어 설명하세요.&#10;예) 직원 1명을 고용할 때 순이윤이 ○○원으로 가장 크고, 기회비용을 고려하더라도 이 선택이 가장 합리적이다. 왜냐하면 …"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    <div class="footer-left">사회(일반사회) · 합리적 선택 탐구 · WORKSHEET v2.0</div>
+    <div class="footer-right">경제적 사고로 더 나은 선택을 ✦</div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const problems = [
+  {
+    id: "EX-01",
+    title: "푸드 트럭 직원 고용 문제",
+    context: `갑은 푸드 트럭에서 판매할 메뉴를 잘 선정한 덕에 아침마다 음식을 사는 사람이 많아 평균 50개를 판매하고 있다. 하지만 대기 줄이 생기면 출근 시간에 늦지 않기 위해 바로 떠나는 사람들이 많아서, 판매량을 늘리기 위해 직원을 고용하려고 한다.`,
+    conditions: [
+      { label: "음식 1개 판매가", value: "4,000원" },
+      { label: "음식 1개 재료비", value: "2,000원" },
+      { label: "직원 1인 하루 인건비", value: "25,000원" }
+    ],
+    tableHeaders: ["고용 직원 수", "예상 판매량"],
+    tableRows: [["0명","50개"],["1명","80개"],["2명","90개"],["3명","100개"]],
+    calcHeaders: ["직원 수","판매량","총 수익","총 재료비","편익","추가 인건비","순이윤"],
+    calcRows: [{label:"0명",qty:"50개"},{label:"1명",qty:"80개"},{label:"2명",qty:"90개"},{label:"3명",qty:"100개"}]
+  },
+  {
+    id: "EX-02",
+    title: "카페 영업시간 연장 문제",
+    context: `을은 카페를 운영하고 있다. 현재 오전 8시~오후 6시까지 영업하며 하루 평균 음료를 100잔 판매하고 있다. 저녁 시간대 수요가 있다고 판단하여 영업시간 연장을 고려 중이다.`,
+    conditions: [
+      { label: "음료 1잔 판매가", value: "5,000원" },
+      { label: "음료 1잔 재료비", value: "1,500원" },
+      { label: "1시간 연장당 추가 운영비(전기·인건비)", value: "20,000원" }
+    ],
+    tableHeaders: ["연장 시간", "추가 예상 판매량"],
+    tableRows: [["0시간(현행)","0잔"],["1시간 연장","15잔"],["2시간 연장","22잔"],["3시간 연장","26잔"]],
+    calcHeaders: ["연장 시간","추가 판매량","추가 수익","추가 재료비","추가 편익","추가 운영비","추가 이윤"],
+    calcRows: [{label:"0시간",qty:"0잔"},{label:"1시간",qty:"15잔"},{label:"2시간",qty:"22잔"},{label:"3시간",qty:"26잔"}]
+  },
+  {
+    id: "EX-03",
+    title: "온라인 쇼핑몰 배송 서비스 개선",
+    context: `병은 온라인 쇼핑몰을 운영하며 하루 평균 주문량 40건을 처리한다. 현재 일반 배송(3~4일)만 제공하는데, 빠른 배송 옵션을 추가하면 주문량이 늘어날 것으로 예상된다. 단, 빠른 배송 서비스를 위해 물류 업체에 추가 계약 비용을 지불해야 한다.`,
+    conditions: [
+      { label: "상품 1건 평균 판매가", value: "30,000원" },
+      { label: "상품 1건 원가", value: "18,000원" },
+      { label: "배송 단계 업그레이드당 추가 계약비", value: "150,000원/일" }
+    ],
+    tableHeaders: ["배송 옵션", "예상 일 주문량"],
+    tableRows: [["일반 배송 유지","40건"],["당일 배송 1단계","55건"],["당일 배송 2단계","65건"],["익일 배송 프리미엄","70건"]],
+    calcHeaders: ["배송 옵션","주문량","총 수익","총 원가","편익","추가 계약비","순이윤"],
+    calcRows: [{label:"일반 배송",qty:"40건"},{label:"1단계",qty:"55건"},{label:"2단계",qty:"65건"},{label:"프리미엄",qty:"70건"}]
+  },
+  {
+    id: "EX-04",
+    title: "편의점 아르바이트 추가 고용",
+    context: `정은 편의점을 혼자 운영하고 있다. 손님이 몰리는 시간대에 아르바이트생을 추가로 고용하면 서비스 속도가 올라 판매량이 늘 것으로 기대한다. 단, 아르바이트생 고용 시 시간당 추가 인건비가 발생한다.`,
+    conditions: [
+      { label: "상품 1개 평균 판매가", value: "2,500원" },
+      { label: "상품 1개 매입 원가", value: "1,600원" },
+      { label: "아르바이트 시급(1명 기준)", value: "10,000원/시간" }
+    ],
+    tableHeaders: ["추가 근무 시간(시간/일)", "예상 추가 판매량"],
+    tableRows: [["0시간","0개"],["2시간","30개"],["4시간","48개"],["6시간","55개"]],
+    calcHeaders: ["추가 근무","추가 판매량","추가 수익","추가 원가","추가 편익","추가 인건비","추가 이윤"],
+    calcRows: [{label:"0시간",qty:"0개"},{label:"2시간",qty:"30개"},{label:"4시간",qty:"48개"},{label:"6시간",qty:"55개"}]
+  },
+  {
+    id: "EX-05",
+    title: "딸기 농가 비닐하우스 확장",
+    context: `무는 딸기 농사를 짓고 있다. 현재 비닐하우스 1동에서 하루 60kg을 생산하여 판매 중이다. 비닐하우스를 추가로 설치하면 생산량이 늘어나지만, 추가 설치에 따른 하루 관리 비용(감가상각비·난방비·인건비)이 발생한다.`,
+    conditions: [
+      { label: "딸기 1kg 판매가", value: "8,000원" },
+      { label: "딸기 1kg 생산 재료비(비료·농약 등)", value: "3,000원" },
+      { label: "비닐하우스 1동 추가 시 하루 관리비", value: "80,000원" }
+    ],
+    tableHeaders: ["추가 비닐하우스 수", "하루 총 생산량"],
+    tableRows: [["0동(현행)","60kg"],["1동 추가","95kg"],["2동 추가","120kg"],["3동 추가","140kg"]],
+    calcHeaders: ["추가 하우스","생산량","총 수익","총 재료비","편익","추가 관리비","순이윤"],
+    calcRows: [{label:"0동",qty:"60kg"},{label:"1동 추가",qty:"95kg"},{label:"2동 추가",qty:"120kg"},{label:"3동 추가",qty:"140kg"}]
+  }
+];
+
+let usedIndices = [];
+
+function loadProblem(forceIndex) {
+  let idx;
+  if (forceIndex !== undefined) {
+    idx = forceIndex;
+  } else {
+    if (usedIndices.length === problems.length) usedIndices = [];
+    const remaining = problems.map((_,i)=>i).filter(i=>!usedIndices.includes(i));
+    idx = remaining[Math.floor(Math.random() * remaining.length)];
+  }
+  usedIndices.push(idx);
+
+  const p = problems[idx];
+  const display = document.getElementById('problem-display');
+  display.style.opacity = 0;
+
+  ['calc-process','opp-cost','my-choice','my-reason'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+
+  setTimeout(() => {
+    const condHTML = p.conditions.map(c =>
+      `<span class="highlight">${c.label}:</span> <strong>${c.value}</strong>`
+    ).join(' &nbsp;|&nbsp; ');
+
+    const tableHTML = `
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr>${p.tableHeaders.map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${p.tableRows.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      </div>`;
+
+    display.innerHTML = `
+      <div class="problem-tag">📌 문제 ${p.id} — ${p.title}</div>
+      <div class="problem-box">
+        <p style="margin-bottom:12px">${p.context}</p>
+        <p style="font-size:13px;color:var(--text-light);margin-bottom:8px">
+          <strong style="color:var(--navy)">■ 조건</strong>&nbsp;&nbsp;${condHTML}
+        </p>
+        <p style="font-size:12px;color:var(--text-light);margin-top:8px">(그 외의 비용은 고려하지 않는다.)</p>
+      </div>
+      ${tableHTML}`;
+
+    display.style.opacity = 1;
+    renderCalcTable(p);
+  }, 220);
+}
+
+function renderCalcTable(p) {
+  const tbl = document.getElementById('calc-table');
+  const lastIdx = p.calcHeaders.length - 1;
+
+  let html = `<thead><tr>`;
+  p.calcHeaders.forEach((h, i) => {
+    html += `<th${i === lastIdx ? ' class="accent-col"' : ''}>${h}</th>`;
+  });
+  html += `</tr></thead><tbody>`;
+
+  p.calcRows.forEach((row) => {
+    html += `<tr>
+      <td class="row-head">${row.label}</td>
+      <td class="row-head">${row.qty}</td>`;
+    for (let ci = 0; ci < 5; ci++) {
+      html += `<td class="${ci===4?'result-col':''}"><input type="text" placeholder="원"></td>`;
+    }
+    html += `</tr>`;
+  });
+
+  html += `</tbody>`;
+  tbl.innerHTML = html;
+}
+
+async function saveImage() {
+  const btn = document.querySelector('.save-btn');
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<span class="spinner"></span> 저장 중…';
+  btn.disabled = true;
+
+  const sid = document.getElementById('student-id').value.trim();
+  const sname = document.getElementById('student-name').value.trim();
+
+  const watermark = document.createElement('div');
+  watermark.style.cssText = `background:#0a1f44;color:#f0d98a;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:8px 20px;letter-spacing:.1em;display:flex;gap:20px;border-bottom:2px solid #c8a94a;`;
+  watermark.innerHTML = `<span>학번: ${sid||'___'}</span><span>이름: ${sname||'___'}</span><span style="margin-left:auto;color:rgba(255,255,255,0.4)">경제 문제 해결 활동지</span>`;
+
+  const printable = document.getElementById('printable');
+  printable.insertBefore(watermark, printable.firstChild);
+
+  try {
+    const canvas = await html2canvas(printable, {
+      scale: 2, useCORS: true, backgroundColor: '#f0f2f7', logging: false
+    });
+    const link = document.createElement('a');
+    link.download = `경제활동지_${sname||'학생'}_${sid||''}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('✅ 활동지가 이미지로 저장되었습니다!');
+  } catch(e) {
+    showToast('❌ 저장에 실패했습니다. 다시 시도해 주세요.');
+  }
+
+  printable.removeChild(watermark);
+  btn.innerHTML = orig;
+  btn.disabled = false;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+loadProblem(0);
+</script>
+</body>
+</html>
